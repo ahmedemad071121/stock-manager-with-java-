@@ -1,90 +1,127 @@
-/**
- * One product in the catalog.
- *
- * A single Product object is referenced by both the price-ordered BST and the
- * hash table, so the two structures always show the same data (spec: "The hash
- * table and BST must reference the same product objects and remain synchronized").
- */
-public class Product {   // كلاس المنتج — أبسط كلاس في المشروع
+// بنعرف كلاس المنتج
+public class Product {
 
-    private final int productId;   // رقم المنتج (ثابت، بيتعيّن مرة واحدة، عمره ما بيتغيّر)
-    private String name;           // اسم المنتج (مش final — نظريًا ممكن يتغيّر)
-    private String category;       // فئة المنتج (مش final)
-    private int price;             // السعر (جزء من مفتاح BST — بيتغيّر بـ setPrice)
-    private int stock;             // المخزون (بيتغيّر بـ setStock و reserve)
+    // رقم المنتج (ثابت ومينفعش يتغير بعد ما نكريته)
+    private final int productId;   
+    // اسم المنتج
+    private String name;
+    // قسم المنتج
+    private String category;
+    // سعر المنتج
+    private int price;            
+    // الكمية اللي موجودة في المخزن
+    private int stock;            
 
-    public Product(int productId, String name, String category, int price, int stock) {   // constructor
-        if (price <= 0) {                                    // تحقق: السعر لازم > 0
-            throw new IllegalArgumentException("price must be a positive whole number");
+    // الكونستراكتور (عشان لما نيجي نكريت منتج جديد نديله بياناته)
+    public Product(int productId, String name, String category, int price, int stock) {
+        // لو السعر صفر أو بالسالب
+        if (price <= 0) {
+            // طلع إيرور وقوله إن السعر لازم يكون موجب
+            throw new IllegalArgumentException("السعر لازم يكون رقم موجب");
         }
-        if (stock < 0) {                                     // تحقق: المخزون >= 0
-            throw new IllegalArgumentException("stock may not be negative");
+        // لو الكمية بالسالب
+        if (stock < 0) {
+            // طلع إيرور وقوله إن المخزون مينفعش يبقى بالسالب
+            throw new IllegalArgumentException("الكمية مينفعش تكون بالسالب");
         }
-        this.productId = productId;                          // نعيّن الـ ID (final → مرة واحدة)
-        this.name = name;                                    // نخزّن الاسم
-        this.category = category;                            // نخزّن الفئة
-        this.price = price;                                  // نخزّن السعر (بعد التحقق)
-        this.stock = stock;                                  // نخزّن المخزون (بعد التحقق)
+        // خزن رقم المنتج
+        this.productId = productId;
+        // خزن اسم المنتج
+        this.name = name;
+        // خزن القسم
+        this.category = category;
+        // خزن السعر
+        this.price = price;
+        // خزن الكمية
+        this.stock = stock;
     }
 
-    public int getProductId() {   // getter للـ ID
+    // دالة بترجع رقم المنتج
+    public int getProductId() {
+        // رجع الرقم
         return productId;
     }
 
-    public String getName() {     // getter للاسم
+    // دالة بترجع اسم المنتج
+    public String getName() {
+        // رجع الاسم
         return name;
     }
 
-    public String getCategory() { // getter للفئة
+    // دالة بترجع قسم المنتج
+    public String getCategory() {
+        // رجع القسم
         return category;
     }
 
-    public int getPrice() {       // getter للسعر
+    // دالة بترجع سعر المنتج
+    public int getPrice() {
+        // رجع السعر
         return price;
     }
 
-    public int getStock() {       // getter للمخزون
+    // دالة بترجع الكمية اللي في المخزن
+    public int getStock() {
+        // رجع الكمية
         return stock;
     }
 
-    public boolean isOutOfStock() {   // هل المنتج خلص؟
-        return stock == 0;            // بترجّع true لو المخزون صفر
+    // دالة بتقولنا هل المنتج خلص من المخزن ولا لسه فيه
+    public boolean isOutOfStock() {
+        // لو الكمية بقت صفر يبقى رجع (صح)
+        return stock == 0;
     }
 
-    /** Used by a price update: the BST node is deleted first, then the price changes, then reinserted. */
-    public void setPrice(int newPrice) {   // تعديل السعر (يستخدمها Store.updatePrice)
-        if (newPrice <= 0) {               // تحقق: السعر الجديد لازم > 0
-            throw new IllegalArgumentException("price must be a positive whole number");
+    // دالة عشان نغير سعر المنتج
+    public void setPrice(int newPrice) {
+        // لو السعر الجديد صفر أو بالسالب
+        if (newPrice <= 0) {
+            // طلع إيرور إن السعر لازم يكون موجب
+            throw new IllegalArgumentException("السعر لازم يكون رقم موجب");
         }
-        price = newPrice;                  // نغيّر السعر (الـ BST مسؤولية Store)
+        // غير السعر القديم وحدثه بالجديد
+        price = newPrice;
     }
 
-    public void setStock(int newStock) {   // تعديل المخزون
-        if (newStock < 0) {                // تحقق: المخزون >= 0
-            throw new IllegalArgumentException("stock may not be negative");
+    // دالة عشان نغير كمية المنتج في المخزن
+    public void setStock(int newStock) {
+        // لو الكمية الجديدة بالسالب
+        if (newStock < 0) {
+            // طلع إيرور
+            throw new IllegalArgumentException("الكمية مينفعش تكون بالسالب");
         }
-        stock = newStock;                  // نغيّر المخزون
+        // حدث الكمية القديمة بالجديدة
+        stock = newStock;
     }
 
-    /** Called only after checkout has validated the whole cart against current stock. */
-    public void reserve(int amount) {   // حجز كمية من المخزون (بتستخدمها Store.checkout)
-        if (amount <= 0) {              // تحقق: الكمية > 0
-            throw new IllegalArgumentException("reserved quantity must be positive");
+    // دالة بتخصم من المخزن (بتتنادي وقت ما العميل يخلص ويشتري)
+    public void reserve(int amount) {
+        // لو الكمية اللي هيشتريها صفر أو بالسالب
+        if (amount <= 0) {
+            // طلع إيرور
+            throw new IllegalArgumentException("الكمية المطلوب حجزها لازم تكون أكبر من صفر");
         }
-        if (amount > stock) {           // تحقق: الكمية لا تتجاوز المخزون
-            throw new IllegalStateException("stock would go below zero");
+        // لو الكمية اللي هيشتريها أكبر من اللي في المخزن
+        if (amount > stock) {
+            // طلع إيرور إن المخزن هيبقى بالسالب
+            throw new IllegalStateException("المخزن هيبقى أقل من صفر");
         }
-        stock -= amount;                // نطرح الكمية من المخزون
+        // اخصم الكمية اللي بيشتريها من المخزن
+        stock -= amount;
     }
 
-    /** Single-line description used by every display() in the system. */
-    public String oneLine() {   // وصف في سطر واحد (يستخدم في كل عرض)
-        String flag = (stock == 0) ? "   [OUT OF STOCK]" : "";   // لو خلص → نضيف علامة
-        return String.format("#%d  %-14s %-12s price=%5d  stock=%3d%s",   // تنسيق منسّق
+    // دالة بتعمل نص واحد بيوصف المنتج (بنستخدمها في الطباعة)
+    public String oneLine() {
+        // لو الكمية صفر، حط علامة بتقول إنه خلص من المخزن
+        String flag = (stock == 0) ? "   [خلص من المخزن]" : "";
+        // رجع النص منسق بكل بيانات المنتج
+        return String.format("#%d  %-14s %-12s السعر=%5d  المخزن=%3d%s",
                 productId, name, category, price, stock, flag);
     }
 
-    public void display() {   // عرض المنتج (سطر واحد)
-        System.out.println("  " + oneLine());   // نستخدم oneLine
+    // دالة بتطبع بيانات المنتج على الشاشة
+    public void display() {
+        // اطبع النص المنسق
+        System.out.println("  " + oneLine());
     }
 }
